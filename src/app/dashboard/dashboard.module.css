@@ -1,0 +1,208 @@
+.dashboard {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-6);
+}
+
+/* Greeting */
+.greeting {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-8);
+  animation: fadeInUp 0.5s ease-out;
+}
+.greeting h1 { font-size: var(--text-3xl); margin-bottom: var(--space-2); }
+.greeting p { font-size: var(--text-sm); color: var(--color-text-muted); font-style: italic; max-width: 500px; }
+.streakBig {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  background: linear-gradient(135deg, #fff7ed, #fef3c7);
+  border-radius: var(--radius-xl);
+  border: 1px solid #fed7aa;
+}
+.streakFire { font-size: 36px; animation: float 2s ease-in-out infinite; }
+.streakNum { font-family: var(--font-heading); font-weight: 800; font-size: var(--text-3xl); color: var(--color-accent-dark); }
+.streakLabel { font-size: var(--text-xs); color: var(--color-accent); font-weight: 600; }
+
+/* Stats Row */
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+.statCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+  animation: fadeInUp 0.5s ease-out;
+}
+.statCard:nth-child(2) { animation-delay: 0.1s; }
+.statCard:nth-child(3) { animation-delay: 0.2s; }
+.statInfo h4 { font-size: var(--text-sm); margin-bottom: var(--space-1); }
+.statInfo p { font-size: var(--text-xs); color: var(--color-text-muted); }
+.calorieRing { text-align: center; }
+.calorieNum { font-family: var(--font-heading); font-weight: 800; font-size: var(--text-2xl); color: var(--color-accent); }
+.calorieLabel { font-size: var(--text-xs); color: var(--color-text-muted); }
+.waterDisplay { text-align: center; }
+.waterIcon { font-size: 32px; }
+.waterNum { font-family: var(--font-heading); font-weight: 700; font-size: var(--text-lg); color: var(--color-info); }
+.waterBtn { margin-top: var(--space-2); }
+
+/* Main Grid */
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: var(--space-6);
+}
+
+/* Meals Section */
+.mealsSection { animation: fadeInUp 0.5s ease-out 0.2s backwards; }
+.sectionHeader {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: var(--space-4);
+}
+.sectionHeader h2 { font-size: var(--text-2xl); }
+
+.mealTimeline { display: flex; flex-direction: column; gap: 0; }
+.mealItem {
+  display: flex;
+  gap: var(--space-4);
+  transition: opacity var(--transition-base);
+}
+.mealDone { opacity: 0.6; }
+.mealTime {
+  display: flex; flex-direction: column; align-items: center;
+  width: 60px; flex-shrink: 0; padding-top: var(--space-4);
+}
+.timeText { font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 500; white-space: nowrap; }
+.timeDot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--color-border); margin: var(--space-2) 0;
+  flex-shrink: 0;
+}
+.timeDotDone { background: var(--color-primary); box-shadow: 0 0 8px rgba(34,197,94,0.4); }
+.timeLine { width: 2px; flex: 1; background: var(--color-border-light); min-height: 20px; }
+.mealCard {
+  flex: 1; display: flex; gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  margin-bottom: var(--space-3);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+.mealCard:hover { box-shadow: var(--shadow-md); transform: translateX(4px); }
+.mealImg {
+  width: 80px; height: 80px; border-radius: var(--radius-md); overflow: hidden; flex-shrink: 0;
+}
+.mealImg img { width: 100%; height: 100%; object-fit: cover; }
+.mealInfo { flex: 1; }
+.mealType {
+  font-size: var(--text-xs); color: var(--color-text-muted);
+  font-family: var(--font-heading); font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.mealInfo h4 { font-size: var(--text-base); margin: var(--space-1) 0; }
+.mealInfo p { font-size: var(--text-xs); color: var(--color-text-muted); }
+.mealMeta {
+  display: flex; gap: var(--space-3); margin-top: var(--space-2);
+  font-size: var(--text-xs); color: var(--color-text-secondary);
+}
+.mealCheck {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid var(--color-border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; align-self: center;
+  transition: all var(--transition-base);
+  font-size: 14px; font-weight: 700;
+}
+.mealChecked {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+/* Sidebar */
+.sidebar {
+  display: flex; flex-direction: column; gap: var(--space-4);
+  animation: fadeInUp 0.5s ease-out 0.3s backwards;
+}
+.sideCard {
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+}
+.sideCard h3 {
+  font-size: var(--text-base); margin-bottom: var(--space-4);
+}
+
+/* Dish Mini */
+.dishMini {
+  display: flex; gap: var(--space-3); align-items: center;
+}
+.dishMini img {
+  width: 64px; height: 64px; border-radius: var(--radius-md); object-fit: cover;
+}
+.dishMini h4 { font-size: var(--text-sm); }
+.dishMini p { font-size: var(--text-xs); color: var(--color-text-muted); }
+
+/* Exercise */
+.exerciseCard { text-align: center; }
+.exEmoji { font-size: 40px; display: block; margin-bottom: var(--space-2); }
+.exerciseCard h4 { font-size: var(--text-base); margin-bottom: var(--space-1); }
+.exerciseCard p { font-size: var(--text-xs); color: var(--color-text-muted); margin-bottom: var(--space-3); }
+.exMeta {
+  display: flex; justify-content: center; gap: var(--space-4);
+  font-size: var(--text-xs); color: var(--color-text-secondary);
+}
+
+/* Water */
+.waterGrid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.waterGlass {
+  text-align: center; padding: var(--space-2); border-radius: var(--radius-md);
+  font-size: 20px; opacity: 0.3; transition: all var(--transition-base);
+  cursor: pointer;
+}
+.waterFilled { opacity: 1; background: #eff6ff; }
+.waterTip { font-size: var(--text-xs); color: var(--color-text-muted); font-style: italic; }
+.drinkSuggestion {
+  margin-top: var(--space-3); padding: var(--space-2) var(--space-3);
+  background: var(--color-primary-50); border-radius: var(--radius-md);
+  font-size: var(--text-xs); color: var(--color-primary-dark); font-weight: 500;
+}
+
+/* Week Chart */
+.weekChart {
+  display: flex; gap: var(--space-2); align-items: flex-end; height: 100px;
+  margin-bottom: var(--space-3);
+}
+.barCol { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--space-1); height: 100%; }
+.bar { flex: 1; width: 100%; background: var(--color-border-light); border-radius: var(--radius-sm); position: relative; overflow: hidden; display: flex; align-items: flex-end; }
+.barFill { width: 100%; border-radius: var(--radius-sm); transition: height 1s ease-out; }
+.barLabel { font-size: 10px; color: var(--color-text-muted); font-weight: 600; }
+.weekAvg { font-size: var(--text-xs); color: var(--color-text-muted); text-align: center; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .mainGrid { grid-template-columns: 1fr; }
+  .sidebar { flex-direction: row; flex-wrap: wrap; }
+  .sideCard { flex: 1; min-width: 250px; }
+}
+@media (max-width: 768px) {
+  .statsRow { grid-template-columns: 1fr; }
+  .greeting { flex-direction: column; gap: var(--space-4); text-align: center; }
+  .sidebar { flex-direction: column; }
+}
